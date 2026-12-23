@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HostelOps AI — Sign In</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-hero">
+      <div class="brand-pill">Agentic AI Hostel Operations</div>
+      <h1>Hostel Complaint Management System</h1>
+      <p>
+        Automated complaint triage powered by LangGraph, human-in-the-loop safety
+        approval, SLA deadline tracking, and instant warden escalation.
+      </p>
+      <div class="feature-list">
+        <div class="feature-item card-3d">
+          <span class="dot dot-blue"></span>
+          <div>
+            <strong>AI Triage &amp; Routing</strong>
+            <span>Auto-classifies Plumbing, Electrical, Mess, Wi-Fi, Housekeeping &amp; Safety.</span>
+          </div>
+        </div>
+        <div class="feature-item card-3d">
+          <span class="dot dot-amber"></span>
+          <div>
+            <strong>Human-in-the-Loop Gate</strong>
+            <span>Sensitive safety &amp; harassment cases pause for direct Warden approval.</span>
+          </div>
+        </div>
+        <div class="feature-item card-3d">
+          <span class="dot dot-red"></span>
+          <div>
+            <strong>SLA Escalation Monitor</strong>
+            <span>Background scheduler escalates overdue unresolved tickets automatically.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-card card-3d">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-login">Sign In</button>
+        <button type="button" class="tab-btn" id="tab-register">Create Account</button>
+      </div>
+
+      <div id="auth-alert" class="alert hidden"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="form-stack">
+        <div class="field">
+          <label for="login-email">University Email</label>
+          <input id="login-email" type="email" required placeholder="student@hostel.edu" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+
+        <div class="demo-box">
+          <span class="demo-label">Quick Demo Accounts:</span>
+          <div class="demo-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="fill-student">Demo Fill: Student</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="fill-warden">Demo Fill: Warden</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="form-stack hidden">
+        <div class="field">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" required placeholder="Riya Verma" />
+        </div>
+        <div class="field">
+          <label for="reg-email">University Email</label>
+          <input id="reg-email" type="email" required placeholder="riya@hostel.edu" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="reg-role">Role</label>
+            <select id="reg-role">
+              <option value="student">Student</option>
+              <option value="warden">Warden</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" required minlength="6" placeholder="Min 6 chars" />
+          </div>
+        </div>
+        <div class="field hidden" id="reg-invite-group">
+          <label for="reg-invite-code">Warden Invite Code</label>
+          <input id="reg-invite-code" type="password" placeholder="Required for Warden registration" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="reg-block">Hostel Block</label>
+            <input id="reg-block" type="text" placeholder="Block B" />
+          </div>
+          <div class="field">
+            <label for="reg-room">Room No.</label>
+            <input id="reg-room" type="text" placeholder="B-312" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Register &amp; Continue</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="/bg3d.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

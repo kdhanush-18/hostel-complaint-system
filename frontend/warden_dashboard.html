@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warden Command Center — HostelOps AI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="warden">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo-mark logo-warden">W</span>
+      <div>
+        <div class="topbar-title">HostelOps AI — Warden Command Center</div>
+        <div class="topbar-subtitle" id="warden-meta">Loading profile...</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="muted" id="warden-sync-label">Live sync active</span>
+      <span class="role-badge role-warden">Warden</span>
+      <button type="button" class="btn btn-amber btn-sm" id="demo-escalate-btn">Demo: Simulate Overdue Escalation</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="refresh-warden-btn">Refresh</button>
+      <button type="button" class="btn btn-outline btn-sm" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Summary Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card card-3d">
+        <span class="kpi-label">Total Complaints</span>
+        <strong class="kpi-value" id="kpi-total">0</strong>
+      </div>
+      <div class="kpi-card card-3d kpi-amber">
+        <span class="kpi-label">Pending Approval</span>
+        <strong class="kpi-value" id="kpi-pending">0</strong>
+      </div>
+      <div class="kpi-card card-3d kpi-red">
+        <span class="kpi-label">Escalated</span>
+        <strong class="kpi-value" id="kpi-escalated">0</strong>
+      </div>
+      <div class="kpi-card card-3d kpi-green">
+        <span class="kpi-label">Resolved</span>
+        <strong class="kpi-value" id="kpi-resolved">0</strong>
+      </div>
+    </section>
+
+    <!-- Warden Alerts & Escalations -->
+    <section class="card mt-24" id="warden-alerts-card">
+      <div class="card-header">
+        <h2>&#128276; Warden Alerts &amp; Escalations</h2>
+        <div class="action-group" style="align-items:center">
+          <span class="badge badge-assigned" id="warden-alert-count">0 unread</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="mark-all-read-btn">Mark All Read</button>
+        </div>
+      </div>
+      <div id="warden-notifications-list" class="notifications-list">
+        <div class="empty-state">Loading warden alerts...</div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="card mt-24">
+      <div class="card-header">
+        <h2>All Hostel Complaints</h2>
+        <div class="filter-bar">
+          <select id="filter-category">
+            <option value="">All Categories</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Mess">Mess</option>
+            <option value="Wi-Fi">Wi-Fi</option>
+            <option value="Housekeeping">Housekeeping</option>
+            <option value="Safety">Safety</option>
+          </select>
+          <select id="filter-priority">
+            <option value="">All Priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <select id="filter-status">
+            <option value="">All Statuses</option>
+            <option value="Awaiting Warden Approval">Awaiting Warden Approval</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Escalated">Escalated</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <button type="button" class="btn btn-ghost btn-sm" id="clear-filters-btn">Reset</button>
+        </div>
+      </div>
+
+      <div id="warden-alert" class="alert hidden"></div>
+
+      <div class="table-wrap">
+        <table class="complaints-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student &amp; Room</th>
+              <th>Complaint Summary</th>
+              <th>AI Triage</th>
+              <th>Department &amp; SLA</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="warden-complaints-tbody">
+            <tr>
+              <td colspan="7" class="empty-state">Loading complaints...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Audit Log Modal -->
+  <div id="logs-modal" class="modal hidden">
+    <div class="modal-backdrop" id="close-modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Complaint Audit Trail</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-modal-btn">Close</button>
+      </div>
+      <div id="modal-logs-body" class="timeline"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="/bg3d.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
